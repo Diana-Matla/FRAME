@@ -1,0 +1,556 @@
+/* КАРТКИ НАСТРОЮ */
+
+.mood-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0;
+}
+
+.mood-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: 220px;
+    height: 150px;
+    padding: 20px;
+
+    background-color: #17121f;
+    border: 1px solid rgba(220, 190, 210, 0.16);
+    border-radius: 16px;
+
+    color: var(--text-main);
+    cursor: pointer;
+    overflow: hidden;
+
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mood-option:nth-child(1) {
+    background-image:
+        radial-gradient(ellipse at 85% 10%, rgba(210, 55, 85, 0.45), transparent 65%),
+        linear-gradient(135deg, #321522, #17111d);
+}
+
+.mood-option:nth-child(2) {
+    background-image:
+        radial-gradient(ellipse at 85% 10%, rgba(115, 75, 190, 0.50), transparent 65%),
+        linear-gradient(135deg, #251b3c, #15111f);
+}
+
+.mood-option:nth-child(3) {
+    background-image:
+        radial-gradient(ellipse at 85% 10%, rgba(210, 105, 35, 0.45), transparent 65%),
+        linear-gradient(135deg, #382015, #19121a);
+}
+
+.mood-option:nth-child(4) {
+    background-image:
+        radial-gradient(ellipse at 85% 10%, rgba(25, 155, 145, 0.40), transparent 65%),
+        linear-gradient(135deg, #12312f, #101b23);
+}
+
+.mood-option:nth-child(5) {
+    background-image:
+        radial-gradient(ellipse at 85% 10%, rgba(190, 145, 45, 0.40), transparent 65%),
+        linear-gradient(135deg, #332817, #19151b);
+}
+
+.mood-option::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(8, 6, 17, 0.18);
+    transition: background-color 0.2s ease;
+}
+
+.mood-icon {
+    position: relative;
+    z-index: 1;
+    color: #F17A8A;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.mood-option:nth-child(2) .mood-icon {
+    color: #B69AF4;
+}
+
+.mood-option:nth-child(3) .mood-icon {
+    color: #F2A16C;
+}
+
+.mood-option:nth-child(4) .mood-icon {
+    color: #68D3C7;
+}
+
+.mood-option:nth-child(5) .mood-icon {
+    color: #E5C16C;
+}
+
+.mood-text {
+    position: relative;
+    z-index: 1;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mood-option:hover {
+    transform: translateY(-3px);
+    border-color: rgba(240, 90, 115, 0.72);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+/* ВИБРАНА КАРТКА */
+
+.mood-option.selected {
+    border: 2px solid #F04461;
+    box-shadow: 0 0 18px rgba(240, 68, 97, 0.3);
+    transform: translateY(-3px);
+}
+
+.mood-option.selected::before {
+    background-color: rgba(8, 6, 17, 0.02);
+}
+
+/* НИЖНЯ ПАНЕЛЬ */
+
+.mood-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.selected-moods-count {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.mood-submit {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #F04461;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.mood-submit:hover:not(:disabled) {
+    background: #D92F4D;
+    transform: translateY(-2px);
+}
+
+.mood-submit:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.mood-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+
+    background-color: #F04461;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mood-option.selected .mood-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+.theme-option {
+    width: 190px;
+    height: 100px;
+}
+
+.theme-option .mood-text {
+    font-size: 14px;
+}
+
+.theme-option .mood-check {
+    width: 22px;
+    height: 22px;
+}
+
+
+.mood-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mood-back {
+    padding: 12px 18px;
+    border: 1px solid rgba(220, 190, 210, 0.2);
+    border-radius: 9px;
+    background: #17121f;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.mood-back:hover {
+    border-color: #F04461;
+    background: #241722;
+}
+
+.mood-back[hidden] {
+    display: none;
+}
+
+
+.mood-results {
+    margin-top: 45px;
+}
+
+.mood-results[hidden] {
+    display: none;
+}
+
+.mood-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.mood-results-header h3 {
+    margin: 0 0 8px;
+    color: var(--text-main);
+    font-family: 'Georgia', serif;
+    font-size: 25px;
+}
+
+.mood-results-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Сітка карток фільмів */
+
+.mood-movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 180px));
+    justify-content: start;
+    gap: 18px;
+}
+
+/* Картка фільму */
+
+.mood-movie-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(220, 190, 210, 0.12);
+    border-radius: 13px;
+    background: #17121f;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mood-movie-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(240, 68, 97, 0.65);
+}
+
+/* Постер */
+
+.mood-movie-poster {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #211a29;
+}
+
+.mood-movie-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Інформація про фільм */
+
+.mood-movie-info {
+    padding: 10px;
+}
+
+.mood-movie-info h3 {
+    margin: 0 0 7px;
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.mood-movie-info p {
+    margin: 0 0 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mood-movie-info .mood-movie-themes {
+    margin-top: 8px;
+    color: #F17A8A;
+    font-size: 13px;
+}
+
+
+@media (max-width: 800px) {
+    .mood-movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 170px));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 550px) {
+    .mood-movies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .mood-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .mood-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .mood-option {
+        width: calc(50% - 8px);
+    }
+
+    .theme-option {
+        height: 90px;
+    }
+}
+
+
+.mood-themes-section {
+    margin-top: 32px;
+    padding: 26px;
+    border: 1px solid rgba(220, 190, 210, 0.12);
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        rgba(35, 22, 39, 0.75),
+        rgba(18, 14, 27, 0.9)
+    );
+    animation: moodThemesAppear 0.35s ease;
+}
+
+.mood-themes-section[hidden] {
+    display: none;
+}
+
+@keyframes moodThemesAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовок блоку тем */
+
+.mood-themes-header {
+    margin-bottom: 22px;
+}
+
+.mood-themes-header h3 {
+    margin: 0 0 7px;
+    color: var(--text-main);
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.mood-themes-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Підсвічування вибраного настрою */
+
+.mood-option.selected {
+    border-color: #F04461;
+    box-shadow: 0 0 18px rgba(240, 68, 97, 0.2);
+}
+
+/* Сітка тем */
+
+.mood-themes-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+
+/* Кнопка окремої теми */
+
+.mood-theme-option {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+
+    border: 1px solid rgba(220, 190, 210, 0.14);
+    border-radius: 10px;
+    background: rgba(30, 23, 36, 0.85);
+
+    color: var(--text-main);
+    text-align: left;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.mood-theme-option:hover {
+    border-color: rgba(240, 68, 97, 0.55);
+    background: rgba(65, 29, 46, 0.65);
+    transform: translateY(-2px);
+}
+
+/* Вибрана тема */
+
+.mood-theme-option.selected {
+    border-color: #F04461;
+    background: rgba(169, 31, 59, 0.2);
+    box-shadow: 0 0 12px rgba(240, 68, 97, 0.12);
+}
+
+.mood-theme-option .mood-text {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* Позначка вибору */
+
+.mood-theme-option .mood-check {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(220, 190, 210, 0.25);
+    border-radius: 6px;
+
+    color: transparent;
+    font-size: 12px;
+
+    transition: all 0.2s ease;
+}
+
+.mood-theme-option.selected .mood-check {
+    border-color: #F04461;
+    background: #A91F3B;
+    color: #FFFFFF;
+}
+
+/* Панель вибору та кнопка пошуку */
+
+.mood-themes-section .mood-actions {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(220, 190, 210, 0.12);
+}
+
+
+@media (max-width: 700px) {
+    .mood-themes-section {
+        padding: 20px;
+    }
+
+    .mood-themes-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+@media (max-width: 450px) {
+    .mood-themes-section {
+        padding: 16px;
+    }
+
+    .mood-themes-options {
+        grid-template-columns: 1fr;
+    }
+
+    .mood-theme-option {
+        min-height: 54px;
+    }
+
+    .mood-themes-header h3 {
+        font-size: 19px;
+    }
+}
+
+
+.mood-reset {
+    padding: 10px 16px;
+    border: 1px solid rgba(220, 190, 210, 0.2);
+    border-radius: 9px;
+    background: #17121f;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mood-reset:hover {
+    border-color: #F04461;
+    background: rgba(169, 31, 59, 0.2);
+    color: #F17A8A;
+}

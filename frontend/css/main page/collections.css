@@ -1,0 +1,143 @@
+/* ДОБІРКИ */
+
+p.top-text {
+    color: #F04461;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0 0 15px;
+}
+
+
+/* ДОБІРКИ НА ГОЛОВНІЙ */
+
+.collections-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.collection-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 380px;
+    align-self: start;
+
+
+    min-width: 0;
+    overflow: hidden;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.collection-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-hover);
+}
+
+
+.collection-posters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+    gap: 4px;
+    flex: 0 0 52%;
+    aspect-ratio: 1 / 1;
+    padding: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.collection-poster {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 0;
+    filter: brightness(0.7);
+    background: transparent;
+}
+
+.collection-posters img:first-child {
+    border-radius: 22px 0 0 0;
+}
+
+.collection-posters img:nth-child(2) {
+    border-radius: 0 22px 0 0;
+}
+
+.collection-posters img:nth-child(3) {
+    border-radius: 0 0 0 22px;
+}
+
+.collection-posters img:nth-child(4) {
+    border-radius: 0 0 22px 0;
+}
+
+
+
+/* ІНФОРМАЦІЯ ПРО ДОБІРКУ */
+
+.collection-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    padding: 16px;
+}
+
+.collection-info p,
+.collection-info h3 {
+    margin: 0;
+}
+
+.collection-info > p:first-child {
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.collection-info h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #F04461;
+}
+
+.collection-info > p:nth-of-type(2) {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.collection-count {
+    align-self: flex-start;
+
+    margin-top: 4px !important;
+    padding: 6px 10px;
+
+    border-radius: 7px;
+    background: #ffd07a1f;;
+
+    color: #FFD17A;;
+    font-size: 12px;
+    font-weight: 600;
+}

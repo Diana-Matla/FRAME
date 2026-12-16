@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>FRAME — Фільми за темами</title>
+
+    <!-- Шрифти -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Спільні стилі -->
+    <link rel="stylesheet" href="css/add-collection.css">
+    <link rel="stylesheet" href="css/add-to-collection.css">
+    <link rel="stylesheet" href="css/main%20page/main.css">
+    <link rel="stylesheet" href="css/main%20page/navig.css">
+    <link rel="stylesheet" href="css/main%20page/footer.css">
+
+    <!-- Стилі сторінки -->
+    <link rel="stylesheet" href="css/movies.css">
+
+    <!-- Спільні стилі модального вікна -->
+    <link rel="stylesheet" href="css/add-collection.css">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navigation">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🎬</span>
+            <span class="logo-text">FRAME</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">Головна</a>
+            <a href="search.html" class="nav-item">Пошук</a>
+            <a href="movies.html" class="nav-item active">Фільми</a>
+            <a href="collections.html" class="nav-item">Моя колекція</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button type="button" class="action-btn search-btn"
+                onclick="window.location.href='search.html'">
+
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+
+            </button>
+
+            <button type="button" class="action-btn notification-btn">
+
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+
+                <span class="badge"></span>
+
+            </button>
+
+            <button type="button" class="profile-avatar" id="profileAvatar">
+                ?
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ACCOUNT SIDEBAR -->
+    <div class="account-overlay" id="accountOverlay"></div>
+
+    <aside class="account-sidebar" id="accountSidebar">
+
+        <div class="account-sidebar-header">
+
+            <span class="account-label">FRAME / ACCOUNT</span>
+
+            <button type="button" class="account-close" id="accountClose">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="account-info">
+
+            <div class="account-avatar" id="sidebarAvatar">?</div>
+
+            <div class="account-details">
+                <h3 id="sidebarUsername">Користувач</h3>
+                <p>Мій акаунт</p>
+            </div>
+
+        </div>
+
+        <nav class="account-menu">
+
+            <a href="#" class="account-menu-item" id="accountFavorites">
+                <span class="account-menu-icon">♡</span>
+                <span>Обране</span>
+            </a>
+
+            <a href="collections.html" class="account-menu-item">
+                <span class="account-menu-icon">▤</span>
+                <span>Мої колекції</span>
+            </a>
+
+            <a href="#" class="account-menu-item">
+                <span class="account-menu-icon">◷</span>
+                <span>Історія переглядів</span>
+            </a>
+
+        </nav>
+
+        <div class="account-sidebar-footer">
+
+            <button type="button" class="account-logout" id="accountLogout">
+                <span>↪</span>
+                Вийти з акаунту
+            </button>
+
+        </div>
+
+        <div class="account-sidebar-brand">
+            FRAME — Your personal movie space
+        </div>
+
+    </aside>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="eyebrow">Каталог</div>
+
+            <h1>Фільми <span>за темами</span></h1>
+
+            <p>
+                Добірки під настрій, нагоду й смак — як плейлисти.
+                Додавай фільми у власні колекції одним дотиком.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- ШВИДКИЙ ДОСТУП -->
+        <section class="section">
+
+            <div class="section-head">
+
+                <div>
+                    <div class="eyebrow">Швидкий доступ</div>
+                    <h2>Продовжимо з того місця</h2>
+                    <p>Нещодавно переглянуті</p>
+                </div>
+
+
+            </div>
+
+            <div class="quick" id="recentMovies">
+                <div class="quick-loading">
+                    Завантажуємо історію перегляду...
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- МОЇ КОЛЕКЦІЇ -->
+        <section class="section">
+
+            <div class="section-head">
+
+                <div class="left">
+
+                    <div class="badge pinkgrad">🤍</div>
+
+                    <div>
+                        <div class="eyebrow">Тільки твоє</div>
+                        <h2>Мої колекції</h2>
+                        <p>
+                            Створюй власні добірки та збирай у них
+                            улюблені фільми.
+                        </p>
+                    </div>
+
+                </div>
+
+                <a href="collections.html" class="link">
+                    Показати все →
+                </a>
+
+            </div>
+
+            <div class="collections" id="recentCollections">
+
+                <div class="collections-loading">
+                    Завантажуємо твої колекції...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ДОБІРКА ТИЖНЯ -->
+        <section class="featured" id="weeklyCollection">
+
+            <div class="big" id="weeklyCollectionPosters">
+
+                <div class="weeklyCollectionMovies">
+                    Завантажуємо добірку тижня...
+                </div>
+
+            </div>
+
+            <div class="featured-info">
+
+                <div class="eyebrow blue">Добірка тижня</div>
+
+                <h2 id="weeklyCollectionName">Завантажуємо...</h2>
+
+                <p class="desc" id="weeklyCollectionDescription">
+                    Завантажуємо опис добірки...
+                </p>
+
+                <div class="stats">
+
+                    <div>
+                        <b id="weeklyMovieCount">—</b>
+                        <span>фільмів</span>
+                    </div>
+
+                </div>
+
+                <div class="btns">
+
+                    <a href="#" class="btn btn-primary" id="weeklyCollectionLink">
+                        Дивитись добірку
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ДИНАМІЧНІ ДОБІРКИ -->
+        <section class="dynamic-collections" id="dynamicCollections">
+
+            <div class="collections-loading">
+                Завантажуємо добірки...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <div class="logo">
+                    <span class="logo-text">FRAME</span>
+                </div>
+
+                <p>
+                    Відкривай нові історії, знаходь фільми
+                    під свій настрій і досліджуй світ кіно.
+                </p>
+
+            </div>
+
+            <div class="footer-navigation">
+
+                <h3>Навігація</h3>
+
+                <a href="index.html">Головна</a>
+                <a href="movies.html">Фільми</a>
+                <a href="#">Аналітика</a>
+                <a href="collections.html">Моя колекція</a>
+
+            </div>
+
+            <div class="footer-about">
+
+                <h3>Про FRAME</h3>
+
+                <p>
+                    Навчальний проєкт для пошуку фільмів
+                    та аналізу їхнього успіху.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 FRAME. Усі права захищено.</p>
+            <p>Створено з любов'ю до кіно.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/auth.js" defer></script>
+    <script src="js/account.js" defer></script>
+    <script src="js/add-collection.js" defer></script>
+    <script src="js/movie-card.js"></script>
+    <script src="js/movies.js" defer></script>
+
+</body>
+</html>

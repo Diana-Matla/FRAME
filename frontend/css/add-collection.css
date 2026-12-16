@@ -1,0 +1,163 @@
+
+/* Затемнення фону */
+.add-collection-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.75);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Відображення модального вікна */
+.add-collection-overlay.active {
+    display: flex;
+}
+
+/* Основне вікно */
+.add-collection-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+    background: #110e1c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    color: #fff;
+}
+
+/* Заголовок */
+.add-collection-modal h2 {
+    margin: 0 35px 10px 0;
+    font-family: "Georgia", serif;
+    font-size: 25px;
+}
+
+/* Опис */
+.add-collection-description {
+    margin-bottom: 22px;
+    color: #aaa5b5;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Кнопка закриття */
+.close-add-collection {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: #aaa5b5;
+    font-size: 27px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-add-collection:hover {
+    color: #E83D52;
+}
+
+/* Список колекцій */
+.add-collection-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-height: 230px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.add-collection-list p {
+    color: #aaa5b5;
+    font-size: 14px;
+}
+
+/* Окремий елемент списку */
+.add-collection-item {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9px;
+    background: #1c1828;
+    color: #fff;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.add-collection-item:hover {
+    background: #292033;
+    border-color: #E83D52;
+}
+
+/* Створення нової колекції */
+.add-collection-create {
+    display: flex;
+    gap: 9px;
+}
+
+.add-collection-create input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    outline: none;
+    background: #1c1828;
+    color: #fff;
+    font-size: 13px;
+}
+
+.add-collection-create input:focus {
+    border-color: #E83D52;
+}
+
+.add-collection-create input::placeholder {
+    color: #827d8d;
+}
+
+.add-collection-create button {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #d95869, #b61a39);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.add-collection-create button:hover {
+    filter: brightness(1.15);
+}
+
+/* Повідомлення */
+.add-collection-message {
+    min-height: 18px;
+    margin-top: 14px;
+    color: #FFD17A;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* Адаптація для мобільних пристроїв */
+@media (max-width: 480px) {
+    .add-collection-modal {
+        padding: 24px 20px;
+    }
+
+    .add-collection-create {
+        flex-direction: column;
+    }
+
+    .add-collection-create button {
+        width: 100%;
+    }
+}

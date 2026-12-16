@@ -1,0 +1,59 @@
+.add-to-collection {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    background: rgba(15, 13, 25, 0.85);
+    color: #FFFFFF;
+
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1;
+
+    opacity: 0;
+    cursor: pointer;
+
+    transition:
+        opacity 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Показ кнопки при наведенні на картку */
+
+.movie:hover .add-to-collection,
+.collection-movie-card:hover .add-to-collection,
+.movie-card:hover .add-to-collection,
+.popular-card:hover .add-to-collection,
+.movie-result:hover .add-to-collection,
+.similar-card:hover .add-to-collection {
+    opacity: 1;
+}
+
+/* Наведення на саму кнопку */
+
+.add-to-collection:hover {
+    background: #E84075;
+    border-color: #E84075;
+    transform: scale(1.08);
+}
+
+/* Для пристроїв із сенсорним екраном */
+
+@media (hover: none) {
+    .add-to-collection {
+        opacity: 1;
+    }
+}

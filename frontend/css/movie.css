@@ -1,0 +1,560 @@
+:root {
+    /* Фони */
+    --bg-main: #090611;
+    --bg-section: #100b17;
+    --bg-card: #17121f;
+    --bg-card-hover: #211725;
+
+    /* Текст */
+    --text-main: #F5F0F2;
+    --text-muted: #B8AEBB;
+    --text-soft: #958A9A;
+
+    /* Основний акцент */
+    --accent: #E83D52;
+    --accent-dark: #A91F3B;
+    --accent-hover: #FF5368;
+
+    /* Додатковий колір рейтингу */
+    --rating-color: #F5C451;
+
+    /* Рамки */
+    --border-color: rgba(210, 170, 190, 0.16);
+    --border-hover: rgba(232, 61, 82, 0.4);
+
+    /* Тіні */
+    --shadow-dark: rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    background-image:
+        radial-gradient(
+            ellipse at 12% 8%,
+            rgba(105, 35, 130, 0.30),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 48% 5%,
+            rgba(125, 20, 48, 0.25),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 88% 12%,
+            rgba(190, 75, 25, 0.22),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 75% 65%,
+            rgba(65, 35, 105, 0.13),
+            transparent 35%
+        );
+    background-attachment: fixed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+
+/* Сторінка фільму */
+
+.movie-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 35px 5%;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+/* Головний блок */
+
+.movie-hero {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+/* Постер */
+
+
+.movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: var(--bg-card);
+
+    box-shadow:
+        0 0 25px rgba(40, 130, 220, 0.18),
+        0 0 55px rgba(40, 130, 220, 0.12),
+        0 15px 40px rgba(0, 0, 0, 0.45);
+}
+
+
+.movie-poster img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Інформація про фільм */
+
+.movie-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.movie-label {
+    color: #F5C451;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.movie-info h1 {
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-main);
+    margin: 0 0 18px;
+}
+
+.movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.movie-meta #movie-rating {
+    color: var(--rating-color);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Жанри */
+
+.movie-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.movie-genres span {
+    padding: 8px 15px;
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    color: var(--text-main);
+    font-size: 13px;
+}
+
+/* Опис */
+
+.movie-overview {
+    max-width: 750px;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 30px;
+}
+
+/* Кнопки */
+
+.movie-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.movie-buttons button {
+    padding: 13px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background-color: var(--accent);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.movie-buttons button:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+
+/* Інформація про створення фільму */
+
+.movie-credits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border-color);
+}
+
+.credit-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.credit-label {
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.credit-value {
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+
+/* Аналітика фільму */
+
+.movie-analytics {
+    margin-top: 85px;
+}
+
+.section-label,
+.analytics-label {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-main);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Картки показників */
+
+.analytics-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 25px;
+    background: rgba(23, 18, 31, 0.85);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 61, 82, 0.5);
+}
+
+.stat-label {
+    color: var(--text-soft);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.stat-card strong {
+    color: var(--text-main);
+    font-size: 27px;
+}
+
+.stat-description {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Порівняння бюджету та зборів */
+
+.budget-chart {
+    margin-top: 30px;
+    padding: 30px;
+    background: rgba(23, 18, 31, 0.75);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.budget-chart h3 {
+    margin: 0 0 30px;
+    font-size: 19px;
+}
+
+.chart-item {
+    margin-bottom: 25px;
+}
+
+.chart-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.chart-info span {
+    color: var(--text-muted);
+}
+
+.chart-info strong {
+    color: var(--text-main);
+}
+
+.chart-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.budget-fill {
+    width: 18.5%;
+    background: linear-gradient(90deg, #A91F3B, #E83D52);
+}
+
+.revenue-fill {
+    width: 100%;
+    background: linear-gradient(90deg, #287F91, #48B9D0);
+}
+
+.chart-note {
+    margin: 10px 0 0;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+/* Кольори показників */
+
+.analytics-stats #analytics-rating {
+    color: var(--rating-color);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.profit-card {
+    background: rgba(232, 61, 82, 0.13);
+    border-color: rgba(232, 61, 82, 0.45);
+}
+
+.profit-card strong {
+    color: var(--accent);
+}
+
+.profit-card .stat-label {
+    color: var(--accent-hover);
+}
+
+.analytics-label{
+    color: #F5C451;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* Акторський склад */
+
+.movie-cast {
+    margin-top: 85px;
+}
+
+.cast-list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+.cast-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 5px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    transition: transform 0.2s ease;
+}
+
+.cast-card:hover {
+    transform: translateY(-4px);
+}
+
+
+.cast-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #39213f, #A91F3B);
+    color: var(--text-main);
+    font-size: 21px;
+    font-weight: 700;
+
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+
+}
+
+.cast-card h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.cast-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Схожі фільми */
+
+.similar-movies {
+    margin-top: 85px;
+    margin-bottom: 80px;
+}
+
+.similar-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+}
+
+/* Картки */
+
+.similar-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.similar-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-hover);
+}
+
+
+
+/* Постери */
+
+.similar-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: var(--bg-card-hover);
+    margin-bottom: 15px;
+}
+
+
+/* Назви фільмів */
+
+.similar-card h3 {
+    margin: 0 0 10px;
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Рік і рейтинг */
+
+.similar-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.similar-card .similar-meta span:last-child {
+    color: var(--rating-color);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+
+
+
+

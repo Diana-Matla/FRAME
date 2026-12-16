@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FRAME — пошук фільмів</title>
+
+    <link rel="stylesheet" href="css/add-collection.css">
+    <link rel="stylesheet" href="css/add-to-collection.css">
+    <link rel="stylesheet" href="css/main%20page/main.css">
+    <link rel="stylesheet" href="css/main%20page/navig.css">
+    <link rel="stylesheet" href="css/main%20page/footer.css">
+    <link rel="stylesheet" href="css/search.css">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+</head>
+
+<body>
+
+    <header class="navigation">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🎬</span>
+            <span class="logo-text">FRAME</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">Головна</a>
+            <a href="search.html" class="nav-item active">Пошук</a>
+            <a href="movies.html" class="nav-item">Фільми</a>
+            <a href="collections.html" class="nav-item">Моя колекція</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <a href="search.html" class="action-btn search-btn"
+                aria-label="Пошук">
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </a>
+
+            <button type="button" class="action-btn notification-btn"
+                aria-label="Сповіщення">
+
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+
+                <span class="badge"></span>
+            </button>
+
+            <button type="button" class="profile-avatar" id="profileAvatar">
+                ?
+            </button>
+
+        </div>
+
+    </header>
+
+        <!-- ACCOUNT SIDEBAR -->
+
+    <div class="account-overlay" id="accountOverlay"></div>
+
+    <aside class="account-sidebar" id="accountSidebar">
+
+        <div class="account-sidebar-header">
+            <span class="account-label">FRAME / ACCOUNT</span>
+
+            <button type="button" class="account-close" id="accountClose">
+                &times;
+            </button>
+        </div>
+
+        <div class="account-info">
+            <div class="account-avatar" id="sidebarAvatar">?</div>
+
+            <div class="account-details">
+                <h3 id="sidebarUsername">Користувач</h3>
+                <p>Мій акаунт</p>
+            </div>
+        </div>
+
+        <nav class="account-menu">
+
+            <a href="#" class="account-menu-item" id="accountFavorites">
+                <span class="account-menu-icon">♡</span>
+                <span>Обране</span>
+            </a>
+
+            <a href="collections.html" class="account-menu-item">
+                <span class="account-menu-icon">▤</span>
+                <span>Мої колекції</span>
+            </a>
+
+            <a href="#" class="account-menu-item">
+                <span class="account-menu-icon">◷</span>
+                <span>Історія переглядів</span>
+            </a>
+
+        </nav>
+
+        <div class="account-sidebar-footer">
+            <button type="button" class="account-logout" id="accountLogout">
+                <span>↪</span>
+                Вийти з акаунту
+            </button>
+        </div>
+
+        <div class="account-sidebar-brand">
+            FRAME — Your personal movie space
+        </div>
+
+    </aside>
+
+
+    <main class="search-page">
+
+        <section class="search-hero">
+
+            <div class="search-hero-content">
+
+                <p class="search-label">ПОШУК</p>
+
+                <h1>Знайди <span>свій</span> фільм</h1>
+
+                <p class="search-description">
+                    Шукай за назвою, жанром чи роком —
+                    результати оновлюються під час введення.
+                </p>
+
+                <div class="search-box">
+
+                    <span class="search-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </span>
+
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Назва фільму, жанр, рік..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        class="clear-search"
+                        id="clear-search"
+                        aria-label="Очистити пошук">
+                        ×
+                    </button>
+
+                    <button
+                        type="button"
+                        class="search-button"
+                        id="search-button">
+                        Знайти →
+                    </button>
+
+                </div>
+
+                <div class="quick-filters">
+
+                    <div class="movie-filters">
+
+                        <div class="filter-group">
+                            <span class="quick-filters-label">Жанр:</span>
+
+                            <button type="button" class="filter-button active"
+                                    data-filter-type="genre" data-filter-value="">
+                                Усі
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="genre" data-filter-value="Action">
+                                Бойовик
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="genre" data-filter-value="Adventure">
+                                Пригоди
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="genre" data-filter-value="Comedy">
+                                Комедія
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="genre" data-filter-value="Drama">
+                                Драма
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="genre" data-filter-value="Horror">
+                                Жахи
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="genre" data-filter-value="Science Fiction">
+                                Фантастика
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="genre" data-filter-value="Thriller">
+                                Трилер
+                            </button>
+                        </div>
+
+                                                <!-- Фільтр за роком -->
+                        <div class="filter-group">
+                            <span class="quick-filters-label">Рік:</span>
+
+                            <button type="button" class="filter-button active"
+                                    data-filter-type="year" data-filter-value="">
+                                Усі роки
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="year" data-filter-value="2020-2026">
+                                2020–2026
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="year" data-filter-value="2015-2019">
+                                2015–2019
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="year" data-filter-value="2010-2014">
+                                2010–2014
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="year" data-filter-value="2000-2009">
+                                2000–2009
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="year" data-filter-value="before-2000">
+                                До 2000
+                            </button>
+                        </div>
+
+                        <!-- Фільтр за рейтингом -->
+                        <div class="filter-group">
+                            <span class="quick-filters-label">Рейтинг:</span>
+
+                            <button type="button" class="filter-button active"
+                                    data-filter-type="rating" data-filter-value="">
+                                Будь-який
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="rating" data-filter-value="6">
+                                Від 6
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="rating" data-filter-value="7">
+                                Від 7
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="rating" data-filter-value="8">
+                                Від 8
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="rating" data-filter-value="9">
+                                Від 9
+                            </button>
+                        </div>
+
+                        <!-- Сортування -->
+                        <div class="filter-group">
+                            <span class="quick-filters-label">Сортувати:</span>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="sort" data-filter-value="popularity">
+                                За популярністю
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="sort" data-filter-value="rating">
+                                За рейтингом
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="sort" data-filter-value="revenue">
+                                За зборами
+                            </button>
+
+                            <button type="button" class="filter-button"
+                                    data-filter-type="sort" data-filter-value="date">
+                                За датою
+                            </button>
+                        </div>
+
+                        <button type="button" id="clear-filters" class="clear-filters">
+                            Очистити фільтри
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="search-results-section">
+
+            <div class="results-header">
+
+                <div class="results-heading">
+
+                    <p class="results-label">РЕЗУЛЬТАТИ</p>
+
+                    <h2 id="results-title">
+                        Знайди свій фільм
+                    </h2>
+
+                    <p class="results-count" id="results-count">
+                        Введи назву або обери фільтр,
+                        щоб знайти фільми.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="clear-results"
+                    id="clear-results">
+                    Очистити ×
+                </button>
+
+            </div>
+            <!-- Результати пошуку людей -->
+            <div class="people-results-section">
+
+                <div class="people-results-header">
+                    <h2>Люди</h2>
+                    <span id="people-results-count"></span>
+                </div>
+
+                <div class="people-results" id="people-results">
+                </div>
+
+            </div>
+
+            <div class="search-results" id="search-results">
+
+                <div class="search-empty-state">
+
+                    <span class="empty-icon">⌕</span>
+
+                    <h3>Час знайти щось цікаве</h3>
+
+                    <p>
+                        Введи назву фільму або скористайся
+                        швидкими фільтрами вище.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <span class="logo-text">FRAME</span>
+                </a>
+
+                <p>
+                    Відкривай нові історії, знаходь фільми
+                    під свій настрій і досліджуй світ кіно.
+                </p>
+
+            </div>
+
+
+            <div class="footer-navigation">
+
+                <h3>Навігація</h3>
+
+                <a href="index.html">Головна</a>
+                <a href="search.html">Фільми</a>
+                <a href="#">Аналітика</a>
+                <a href="#">Моя колекція</a>
+
+            </div>
+
+
+            <div class="footer-about">
+
+                <h3>Про FRAME</h3>
+
+                <p>
+                    Навчальний проєкт для пошуку фільмів
+                    та аналізу їхнього успіху.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>© 2026 FRAME. Усі права захищено.</p>
+
+            <p>Створено з любов'ю до кіно.</p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/add-collection.js" defer></script>
+    <script src="js/movie-card.js" defer></script>
+    <script src="js/search.js" defer></script>
+    <script src="js/account.js" defer></script>
+    <script src="js/auth.js" defer></script>
+
+</body>
+
+</html>

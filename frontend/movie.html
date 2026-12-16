@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FRAME — Фільм</title>
+
+    <link rel="stylesheet" href="css/main%20page/main.css">
+    <link rel="stylesheet" href="css/main%20page/navig.css">
+    <link rel="stylesheet" href="css/main%20page/footer.css">
+    <link rel="stylesheet" href="css/movie.css">
+    <link rel="stylesheet" href="css/add-collection.css">
+    <link rel="stylesheet" href="css/add-to-collection.css">
+
+</head>
+<body>
+    <header class="navigation">
+  
+        <div class="logo">
+            <span class="logo-icon">🎬</span>
+            <span class="logo-text">FRAME</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">Головна</a>
+            <a href="search.html" class="nav-item">Пошук</a>
+            <a href="movies.html" class="nav-item">Фільми</a>
+            <a href="collections.html" class="nav-item">Моя колекція</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button type="button" class="action-btn search-btn"
+                    onclick="window.location.href='search.html'">
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+
+            <button  type="button" class="action-btn notification-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                <span class="badge"></span>
+            </button>
+
+            <button type="button" class="profile-avatar" id="profileAvatar">
+                ?
+            </button>
+
+        </div>
+    
+    </header>
+
+        <!-- ACCOUNT SIDEBAR -->
+
+    <div class="account-overlay" id="accountOverlay"></div>
+
+    <aside class="account-sidebar" id="accountSidebar">
+
+        <div class="account-sidebar-header">
+            <span class="account-label">FRAME / ACCOUNT</span>
+
+            <button type="button" class="account-close" id="accountClose">
+                &times;
+            </button>
+        </div>
+
+        <div class="account-info">
+            <div class="account-avatar" id="sidebarAvatar">?</div>
+
+            <div class="account-details">
+                <h3 id="sidebarUsername">Користувач</h3>
+                <p>Мій акаунт</p>
+            </div>
+        </div>
+
+        <nav class="account-menu">
+
+
+            <a href="#" class="account-menu-item" id="accountFavorites">
+                <span class="account-menu-icon">♡</span>
+                <span>Обране</span>
+            </a>
+
+            <a href="collections.html" class="account-menu-item">
+                <span class="account-menu-icon">▤</span>
+                <span>Мої колекції</span>
+            </a>
+
+            <a href="#" class="account-menu-item">
+                <span class="account-menu-icon">◷</span>
+                <span>Історія переглядів</span>
+            </a>
+
+        </nav>
+
+        <div class="account-sidebar-footer">
+            <button type="button" class="account-logout" id="accountLogout">
+                <span>↪</span>
+                Вийти з акаунту
+            </button>
+        </div>
+
+        <div class="account-sidebar-brand">
+            FRAME — Your personal movie space
+        </div>
+
+    </aside>
+
+    
+    <main class="movie-page">
+
+        <a href="movies.html" class="back-link">
+            ← Назад до фільмів
+        </a>
+
+        <section class="movie-hero">
+
+            <div class="movie-poster">
+                <img id="movie-poster" src="" alt="Постер фільму">
+            </div>
+
+            <div class="movie-info">
+
+                <span class="movie-label" id="movie-year"></span>
+
+                <h1 id="movie-title"></h1>
+
+                <div class="movie-meta">
+                    <span id="movie-rating"></span>
+                    <span id="movie-runtime"></span>
+                    <span id="movie-country"></span>
+                </div>
+
+                <div class="movie-genres" id="movie-genres"></div>
+
+                <p class="movie-overview" id="movie-overview"></p>
+
+                <div class="movie-buttons">
+                    <button id="add-to-collection">
+                        Додати до колекції
+                    </button>
+
+                    <button id="watch-trailer">
+                        Дивитись трейлер
+                    </button>
+                </div>
+
+                <section class="movie-credits">
+
+                    <div class="credit-item">
+                        <span class="credit-label">РЕЖИСЕР</span>
+                        <span class="credit-value" id="movie-director"></span>
+                    </div>
+
+                    <div class="credit-item">
+                        <span class="credit-label">МІСЦЕ В РЕЙТИНГУ FRAME</span>
+                        <span class="credit-value" id="movie-ranking">—</span>
+                    </div>
+
+                    <div class="credit-item">
+                        <span class="credit-label">ПРЕМ'ЄРА</span>
+                        <span class="credit-value" id="movie-release">
+
+                        </span>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+        
+        <section class="movie-analytics">
+
+            <div class="section-heading">
+                <span class="analytics-label">АНАЛІТИКА · УСПІХ ФІЛЬМУ</span>
+                <h2>Цифри успіху</h2>
+                <p>Як фільм відбив вкладені гроші та що кажуть глядачі</p>
+            </div>
+
+            <div class="analytics-stats">
+
+                <div class="stat-card">
+                    <span class="stat-label">РЕЙТИНГ</span>
+                    <strong id="analytics-rating"></strong>
+                    <span class="stat-description">з 10 балів</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">БЮДЖЕТ</span>
+                    <strong id="analytics-budget">$185 млн</strong>
+                    <span class="stat-description">орієнтовно</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">КАСОВІ ЗБОРИ</span>
+                    <strong id="analytics-revenue">$1,0 млрд</strong>
+                    <span class="stat-description">у світовому прокаті</span>
+                </div>
+
+                <div class="stat-card profit-card">
+                    <span class="stat-label">ОКУПНІСТЬ</span>
+                    <strong id="analytics-profit">×5,4</strong>
+                    <span class="stat-description">збори до бюджету</span>
+                </div>
+
+            </div>
+
+            <div class="budget-chart">
+
+                <h3>Бюджет проти зборів</h3>
+
+                <div class="chart-item">
+                    <div class="chart-info">
+                        <span>Бюджет</span>
+                        <strong id="chart-budget-value">$185 млн</strong>
+                    </div>
+
+                    <div class="chart-track">
+                        <div class="chart-fill budget-fill" id="chart-budget"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item">
+                    <div class="chart-info">
+                        <span>Касові збори</span>
+                        <strong id="chart-revenue-value">$1,0 млрд</strong>
+                    </div>
+
+                    <div class="chart-track">
+                        <div class="chart-fill revenue-fill" id="chart-revenue"></div>
+                    </div>
+                </div>
+
+                <p class="chart-note">
+                    Дані наближені й залежать від джерела.
+                </p>
+
+            </div>
+
+        </section>
+
+        
+        <section class="movie-cast">
+
+            <div class="section-heading">
+                <span class="section-label">У РОЛЯХ · 6 АКТОРІВ</span>
+                <h2>Акторський склад</h2>
+            </div>
+
+            <div class="cast-list" id="movie-cast">
+
+                <div class="cast-card">
+                    <div class="cast-avatar">CB</div>
+                    <h3>Крістіан Бейл</h3>
+                    <p>Брюс Вейн / Бетмен</p>
+                </div>
+
+                <div class="cast-card">
+                    <div class="cast-avatar">HL</div>
+                    <h3>Гіт Леджер</h3>
+                    <p>Джокер</p>
+                </div>
+
+                <div class="cast-card">
+                    <div class="cast-avatar">AE</div>
+                    <h3>Арон Екгарт</h3>
+                    <p>Гарві Дент</p>
+                </div>
+
+                <div class="cast-card">
+                    <div class="cast-avatar">MC</div>
+                    <h3>Майкл Кейн</h3>
+                    <p>Альфред</p>
+                </div>
+
+                <div class="cast-card">
+                    <div class="cast-avatar">GO</div>
+                    <h3>Гері Олдман</h3>
+                    <p>Джеймс Гордон</p>
+                </div>
+
+                <div class="cast-card">
+                    <div class="cast-avatar">MG</div>
+                    <h3>Меггі Джилленгол</h3>
+                    <p>Рейчел Доус</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="similar-movies">
+            <div class="section-heading">
+                <span class="section-label">МОЖЕ ЗАЦІКАВИТИ</span>
+                <h2>Схожі фільми</h2>
+            </div>
+
+            <div class="similar-list" id="similar-movies">
+
+            </div>
+        </section>
+
+
+
+        
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-text">FRAME</span>
+                </div>
+
+                <p>
+                    Відкривай нові історії, знаходь фільми
+                    під свій настрій і досліджуй світ кіно.
+                </p>
+            </div>
+
+            <div class="footer-navigation">
+                <h3>Навігація</h3>
+
+                <a href="#">Головна</a>
+                <a href="#">Фільми</a>
+                <a href="#">Аналітика</a>
+                <a href="#">Моя колекція</a>
+            </div>
+
+            <div class="footer-about">
+                <h3>Про FRAME</h3>
+
+                <p>
+                    Навчальний проєкт для пошуку фільмів
+                    та аналізу їхнього успіху.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 FRAME. Усі права захищено.</p>
+            <p>Створено з любов'ю до кіно.</p>
+        </div>
+    </footer>
+
+
+    <script src="js/add-collection.js" defer></script>
+    <script src="js/movie-card.js" defer></script>
+    <script src="js/movie.js" defer></script>
+    <script src="js/account.js" defer></script>
+    <script src="js/auth.js" defer></script>
+</body>
+</html>
